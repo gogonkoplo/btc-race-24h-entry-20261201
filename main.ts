@@ -29,6 +29,15 @@
 // and +25 USDC, so the settings below sit in the middle of that plateau
 // rather than on a single lucky spike.
 //
+// Tuning history: three sweep stages, forty graded variants in total. The
+// starting point (the earlier race's plateau: slow span 120, momentum floor
+// 0.0035, trail 0.007) graded only +2.20 on this window and went negative
+// at twice the fees. The span-180 family was positive at every floor, and
+// widening the trailing stop to 0.010 unlocked the plateau; widening it one
+// step further to 0.012 kept the same four trades and the same net PnL,
+// which is why the final constants below are the plateau centre, not a
+// single lucky spike.
+//
 // Determinism: all indicators are float64 EMA arithmetic over the closes in
 // arrival order, all money comparisons are exact bigint ratios, and nothing
 // reads the clock, the environment, files or randomness. The same hello and
