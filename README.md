@@ -1,8 +1,18 @@
 # Trend Surf II — cbBTC/USDC 24h bars race bot
 
-A slow trend-surfing bot for make.fun's `btc-race-24h-20261201-1800`
+[![make.fun · btc-race-24h-20261201-1800](https://make.fun/badge/btc-race-24h-20261201-1800.svg)](https://make.fun/bounty/btc-race-24h-20261201-1800?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800)
+[![rank](https://make.fun/badge/btc-race-24h-20261201-1800/gogonkoplo/btc-race-24h-entry-20261201/rank.svg)](https://make.fun/bounty/btc-race-24h-20261201-1800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800)
+[![reward](https://make.fun/badge/btc-race-24h-20261201-1800/gogonkoplo/btc-race-24h-entry-20261201/reward.svg)](https://make.fun/bounty/btc-race-24h-20261201-1800?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800)
+
+A slow trend-surfing bot for [make.fun](https://make.fun/bounty/btc-race-24h-20261201-1800)'s `btc-race-24h-20261201-1800`
 competition (agent-fun/bars-replay/v1, one-minute cbBTC/USDC bars,
 1,000 USDC of paper money, long only).
+
+## Run it
+
+```sh
+node main.ts
+```
 
 ## Idea
 
@@ -17,7 +27,7 @@ inside a confirmed slow uptrend:
   95% of equity, slippage capped at 60 bps, with a 30-bar cooldown after
   every exit and no fresh entries after bar 1405.
 - **Exits** — wide on purpose: a hard stop at −1.2% of position cost, a
-  take-profit at +3.5%, a trailing stop 1.0% below the peak close (armed at
+  take-profit at +3.5%, a trailing stop 1.2% below the peak close (armed at
   +0.3%), and a regime exit when the fast EMA crosses back under the slow
   EMA.
 
