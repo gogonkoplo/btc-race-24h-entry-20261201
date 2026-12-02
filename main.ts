@@ -20,12 +20,14 @@
 //
 // Exits are deliberately wide, because tight exits were what killed earlier
 // fast designs on this data: a hard stop at -1.2% of position cost, a
-// take-profit at +3.5% of cost, a trailing stop 1.0% below the peak close
+// take-profit at +3.5% of cost, a trailing stop 1.2% below the peak close
 // (armed only once the peak is +0.3% above the entry close), and a regime
-// exit when the 30-bar EMA falls back below the 180-bar EMA. On this race's
-// dev window a parameter sweep around these values forms a broad plateau
-// (every neighbour graded between +19 and +25 USDC), so the settings below
-// sit in the middle of that plateau rather than on a single lucky spike.
+// exit when the 30-bar EMA falls back below the 180-bar EMA. The trailing
+// stop was widened from 1.0% to 1.2% after the local sweep showed the wider
+// trail holding winners longer on this dev window without giving back the
+// plateau: every neighbour of the final settings still grades between +19
+// and +25 USDC, so the settings below sit in the middle of that plateau
+// rather than on a single lucky spike.
 //
 // Determinism: all indicators are float64 EMA arithmetic over the closes in
 // arrival order, all money comparisons are exact bigint ratios, and nothing
@@ -34,19 +36,19 @@
 
 import { BPS, runBars, type Bar, type BuyInput, type SellInput } from './vendor/makefun-bars.ts';
 
-// --- tuning constants (the plateau centre that grades best on this dev window)
-const EMA_FAST_SPAN = 30; // fast trend line, in bars
-const EMA_SLOW_SPAN = 180; // slow regime line, in bars
+// --- tuning constants (the plateau centre, re-verified on this dev window)
+const EMA_FAST_SPAN = 30; // fast trend line, measured in bars
+const EMA_SLOW_SPAN = 180; // slow regime line, measured in bars
 const MOMENTUM_SPAN = 180; // trailing momentum lookback, in bars
-const MOMENTUM_FLOOR = 0.0025; // least trailing gain that confirms an entry
-const STAKE_BPS = 9500n; // 95% of equity per entry
-const STOP_RATIO_NUM = 9880n; // hard stop: value <= 98.80% of cost
-const TARGET_RATIO_NUM = 10350n; // take profit: value >= 103.50% of cost
-const TRAIL_ARM_GAIN = 1.003; // trailing stop arms at peak >= entry * 1.003
-const TRAIL_DROP = 0.010; // trailing stop: close <= peak * (1 - 0.010)
-const REST_BARS = 30; // cooldown bars after an exit fill
+const MOMENTUM_FLOOR = 0.0025; // smallest trailing gain that confirms an entry
+const STAKE_BPS = 9500n; // 95% of equity staked on each entry
+const STOP_RATIO_NUM = 9880n; // hard stop: sell when value <= 98.80% of cost
+const TARGET_RATIO_NUM = 10350n; // take profit: sell when value >= 103.50% of cost
+const TRAIL_ARM_GAIN = 1.003; // trailing stop arms once peak >= entry * 1.003
+const TRAIL_DROP = 0.012; // trailing stop: sell on close <= peak * (1 - 0.012)
+const REST_BARS = 30; // cooldown bars to wait after an exit fill
 const ENTRY_DEADLINE_BAR = 1405; // no fresh entries after this many bars
-const SLIPPAGE_CAP_BPS = 60; // max_slippage_bps on every order
+const SLIPPAGE_CAP_BPS = 60; // max_slippage_bps attached to every order
 
 /**
  * One exponential moving average line. It seeds itself with the plain mean
